@@ -12,6 +12,35 @@ A copy-paste scaffold for any project where agents do the work and humans verify
 | Judge brief, different model family | Independent QA sign-off |
 | Run record + anchored quotes | UAT / audit evidence packet |
 
+## How it works
+
+```mermaid
+flowchart TD
+    subgraph Intake["1. Intake & Scope Lock (Backlog + Ticket)"]
+        REG["Registry (docs/registry.json)\nUnclaimed, unblocked units"] --> CLAIM["Claim Issue (#N)\n48h WIP lease · 14-day max"]
+        BRIEF["Task Brief + SHA-256 Hash\nLocked acceptance criteria"] --> CLAIM
+    end
+
+    subgraph Build["2. Builder Track (Model Family A)"]
+        CLAIM --> AGENT["Builder Agent\nFollows docs/agent-brief.md"]
+        AGENT --> DELIVER["Deliverable + Run Record\nAnchored verbatim quotes + Not-Checked list"]
+        DELIVER --> GATE{"Automated Gate\ntools/check_packet.py"}
+        GATE -- "Fail: missing quote or empty Not-Checked" --> AGENT
+    end
+
+    subgraph QA["3. Independent QA Track (Model Family B)"]
+        GATE -- "Pass: PACKET VALID" --> JUDGE["Blind Judge Agent\nFollows docs/judge-brief.md\nNever reads prior verdicts · Read-only"]
+        JUDGE --> VERDICT{"Independent Verdict"}
+        VERDICT -- "Findings" --> FINDING["Finding Issue\nVerdicts & fixes travel separately"]
+        FINDING -. "New Fix Claim" .-> CLAIM
+    end
+
+    subgraph Ship["4. Human Sign-Off"]
+        VERDICT -- "Pass + Evidence Packet" --> HUMAN["Human Reviewer\nJudges from packet, not trust"]
+        HUMAN --> MERGE["Merge to main + Update Registry"]
+    end
+```
+
 ## Use it
 1. Copy this folder into your new project repo (or `gh repo create <name> --template` if you push this as a template repo).
 2. Fill every `<<FILL>>` placeholder. Nothing else needs editing.
