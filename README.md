@@ -1,0 +1,19 @@
+# Agent Project Template
+
+A copy-paste scaffold for any project where agents do the work and humans verify it. Adapted from the protocol Richardson built for lean-canadian-law (claim leases, hash-checked PRs, independent verification, full run records). Tool-agnostic — works from Antigravity, Claude Code, or Hermes; the template is files, not infrastructure.
+
+## Use it
+1. Copy this folder into your new project repo (or `gh repo create <name> --template` if you push this as a template repo).
+2. Fill every `<<FILL>>` placeholder. Nothing else needs editing.
+3. Point your agent at `docs/agent-brief.md` + the specific task brief. If you write a fresh prompt instead, you've broken the system.
+
+## Files
+| File | Purpose |
+|---|---|
+| CHARTER.md | What the project is, its completion predicate, per-unit record |
+| CONTRIBUTING.md | Claim-lease protocol + PR rules (the anti-collision core) |
+| VERIFICATION.md | Independent-check rules: who verifies, what counts as verified |
+| docs/agent-brief.md | The standing instructions every agent reads first |
+| docs/task-brief.template.md | Per-task spec your agent follows |
+| templates/claim-issue.md | The GitHub issue that starts a lease |
+| templates/run-record.md | The evidence log that accompanies a PR |
