@@ -33,18 +33,24 @@ def main() -> int:
     if not m or not m.group(1).strip() or "mandatory" in m.group(1).lower() and len(m.group(1).strip()) < 20:
         fails.append("Not-checked section missing or empty")
 
-    # 2. Anchored-evidence quotes must be verbatim substrings
+    # 2. Anchored-evidence quotes must be verbatim substrings (at least one required)
     body = re.search(r"##\s*Anchored evidence.*?(?=\n##\s|\Z)", record, re.S | re.I)
     if body:
+        quote_count = 0
         for line in body.group(0).splitlines():
-            if line.count("|") < 3 or line.strip().startswith("|--") or "Claim about" in line:
+            stripped = line.strip()
+            if line.count("|") < 3 or re.match(r"^\|\s*-+", stripped) or "Claim about" in line:
                 continue
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            cells = [c.strip() for c in stripped.strip("|").split("|")]
             if len(cells) < 2 or not cells[1]:
                 continue
             quote = norm(cells[1].strip("`").strip())
-            if quote and not any(quote in a for a in artifacts.values()):
-                fails.append(f"Quote not verbatim in any artifact: {cells[1][:60]!r}")
+            if quote:
+                quote_count += 1
+                if not any(quote in a for a in artifacts.values()):
+                    fails.append(f"Quote not verbatim in any artifact: {cells[1][:60]!r}")
+        if quote_count == 0:
+            fails.append("Anchored-evidence table has no quotes")
     else:
         fails.append("No anchored-evidence section found")
 

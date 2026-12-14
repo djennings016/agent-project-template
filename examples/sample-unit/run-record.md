@@ -2,7 +2,7 @@
 
 - **Claim:** #1 (illustrative)
 - **Runner / model family:** example-bot / GLM family (reproducer must differ)
-- **Brief:** `docs/tasks/example-unit-001.agent.txt` (see `brief.agent.txt` in this folder)
+- **Brief:** `examples/sample-unit/brief.agent.txt` (hash `8529e0907f0b726beb115a53d00dcfb2abc83fc4aa4b7a55dbfc0c4f6348a898`)
 
 ## What this run did
 - Created `greet.py` with one function per the brief.

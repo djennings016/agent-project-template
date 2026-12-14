@@ -1,11 +1,11 @@
 # Contributing — <<PROJECT NAME>>
 
 ## Read first
-1. `docs/agent-brief.md` — standing instructions for any agent working here.
+1. `docs/agent-brief.md` — standing instructions for builder agents (or `docs/judge-brief.md` for independent QA runs).
 2. The open claim issues (GitHub label: `claim`) — never start unclaimed work.
 
 ## The claim lease (the one rule that prevents duplicate work)
-1. Pick an unclaimed unit from the registry (<<registry location>>).
+1. Pick an unclaimed unit from the registry (`docs/registry.json`).
 2. **Before any work**, open a GitHub issue titled `Claim: <unit-id>` (template: `templates/claim-issue.md`), after checking open claims.
 3. One active claim per person, per unit. A second live claim is refused.
 4. A claim runs **48 hours** from its last recorded progress event (a commit on the linked work, a rising count, or a filed check). Hard ceiling: **14 days**. 48h of silence releases the claim.

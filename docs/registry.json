@@ -6,7 +6,7 @@
       "title": "Sample unit shown in examples/",
       "status": "done",
       "dependsOn": [],
-      "briefHash": "REPLACE_WITH_SHA256",
+      "briefHash": "8529e0907f0b726beb115a53d00dcfb2abc83fc4aa4b7a55dbfc0c4f6348a898",
       "verifications": ["run-1"]
     },
     {
