@@ -1,6 +1,6 @@
 # Agent Project Template
 
-A copy-paste scaffold for any project where agents do the work and humans verify it. Adapted from the protocol Richardson built for lean-canadian-law (claim leases, hash-checked PRs, independent verification, full run records). Tool-agnostic — works from Antigravity, Claude Code, or Hermes; the template is files, not infrastructure.
+A copy-paste scaffold for any project where agents do the work and humans verify it. Adapted from the protocol Richardson built for [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) — claim leases, hash-checked PRs, independent verification, full run records. Read his CHARTER.md and CONTRIBUTING.md for the original, done properly. Tool-agnostic — works from Antigravity, Claude Code, or Hermes; the template is files, not infrastructure.
 
 ## Use it
 1. Copy this folder into your new project repo (or `gh repo create <name> --template` if you push this as a template repo).
