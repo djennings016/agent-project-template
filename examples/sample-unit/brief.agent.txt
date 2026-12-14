@@ -1,0 +1,21 @@
+# Task Brief — example-unit-001
+
+## Scope
+Add a `greet(name)` function to `examples/sample-unit/greet.py` that returns the string `Hello, <name>!`.
+
+## Inputs
+None — the file starts empty.
+
+## Deliverable
+`examples/sample-unit/greet.py` containing exactly one function, `greet`.
+
+## Definition of correct
+`greet("World")` returns `"Hello, World!"`. Any other return string is a finding.
+
+## Out of scope
+CLI entry points, multiple languages, name validation.
+
+## Verification packet required
+- Anchored quotes for every claim
+- not-checked list
+- Cross-model confirmation if this run triggers a change

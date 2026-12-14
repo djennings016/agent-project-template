@@ -1,0 +1,21 @@
+{
+  "_readme": "The registry every contributor's agent reads to pick work. status: unclaimed | claimed | done | blocked. briefHash = sha256 of docs/tasks/<id>.agent.txt at last spec change.",
+  "units": [
+    {
+      "id": "example-unit-001",
+      "title": "Sample unit shown in examples/",
+      "status": "done",
+      "dependsOn": [],
+      "briefHash": "REPLACE_WITH_SHA256",
+      "verifications": ["run-1"]
+    },
+    {
+      "id": "unit-002",
+      "title": "<<FILL: next unit of work>>",
+      "status": "unclaimed",
+      "dependsOn": [],
+      "briefHash": "REPLACE_WITH_SHA256",
+      "verifications": []
+    }
+  ]
+}

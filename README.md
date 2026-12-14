@@ -2,6 +2,16 @@
 
 A copy-paste scaffold for any project where agents do the work and humans verify it. Adapted from the protocol Richardson built for [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) — claim leases, hash-checked PRs, independent verification, full run records. Read his CHARTER.md and CONTRIBUTING.md for the original, done properly. Tool-agnostic — works from Antigravity, Claude Code, or Hermes; the template is files, not infrastructure.
 
+## Why this looks like a PM system (because it is)
+
+| Template artifact | PM equivalent |
+|---|---|
+| Claim issue + lease | Jira ticket with a WIP lease / assignment lock |
+| Task brief + SHA-256 hash | Locked acceptance criteria (no silent scope drift) |
+| Registry JSON | Sprint board / backlog |
+| Judge brief, different model family | Independent QA sign-off |
+| Run record + anchored quotes | UAT / audit evidence packet |
+
 ## Use it
 1. Copy this folder into your new project repo (or `gh repo create <name> --template` if you push this as a template repo).
 2. Fill every `<<FILL>>` placeholder. Nothing else needs editing.
